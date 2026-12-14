@@ -445,3 +445,38 @@ footer nav { display:flex; flex-wrap:wrap; gap:6px 24px; }
 /* Le prix par semaine, sous le prix du programme (2026-11-26). */
 .par-sem { font:500 20px/32px var(--texte); max-width:680px; margin:8px 0 32px; }
 .par-sem b { font-weight:700; }
+
+/* Avis (2026-12-14) : bande sombre sur toute la largeur, cartes blanches, étoiles vertes (le vert de Trustpilot). Leur logo n'est pas recopié : il est dans leur bouton officiel. */
+section.avis-bloc { --tp:#00B67A; margin-top:160px; padding:96px 0 88px; background:var(--ink); color:#fff; box-shadow:0 0 0 100vmax var(--ink); clip-path:inset(0 -100vmax); }
+.avis-tete { display:flex; justify-content:space-between; align-items:flex-end; gap:32px; }
+.avis-tete h2 { max-width:16em; margin-bottom:20px; color:#fff; }
+.avis-quoi { font:500 clamp(19px, 1.6vw, 22px)/32px var(--texte); max-width:36em; margin:0 0 44px; color:rgba(255,255,255,.82); }
+.avis-nav { display:none; gap:12px; margin-bottom:44px; flex:none; }
+.js .avis-nav, .avis-pret .avis-nav { display:flex; }
+.avis-nav button { width:60px; height:60px; border-radius:50%; border:1.5px solid rgba(255,255,255,.7); background:transparent; color:#fff; font:700 22px/1 var(--titre); cursor:pointer; transition:background-color .15s ease, color .15s ease, border-color .15s ease, transform .16s cubic-bezier(.23,1,.32,1); }
+.avis-nav button:hover { background:var(--tp); border-color:var(--tp); color:#fff; }
+.avis-nav button:active { transform:scale(.94); }
+.avis { list-style:none; margin:0 0 0 -24px; width:calc(100vw - var(--marge) - 26px); padding:8px 24px 40px; display:flex; align-items:flex-start; gap:24px; overflow-x:auto; -webkit-mask-image:linear-gradient(to right, #000 calc(100% - 96px), transparent); mask-image:linear-gradient(to right, #000 calc(100% - 96px), transparent); scroll-snap-type:x mandatory; scroll-padding-left:24px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+.avis::-webkit-scrollbar { display:none; }
+.avis li { flex:0 0 min(440px, 82vw); scroll-snap-align:start; display:flex; flex-direction:column; padding:30px 32px 28px; background:#fff; color:var(--ink); border-radius:10px; border-top:5px solid var(--tp); transition:transform .4s cubic-bezier(.23,1,.32,1); }
+.avis li:hover { transform:translateY(-5px); }
+.avis li.long { flex-basis:min(680px, 82vw); }
+.etoiles { display:flex; gap:4px; margin-bottom:20px; }
+.etoiles svg { width:30px; height:30px; fill:var(--tp); }
+.avis blockquote { margin:0 0 28px; font:500 20.5px/33px var(--texte); flex:1; }
+.avis .qui { display:flex; align-items:center; gap:14px; padding-top:18px; border-top:1px solid var(--filet); }
+.pastille { flex:none; width:46px; height:46px; border-radius:50%; background:#E5F8F1; color:#04543A; font:700 19px/46px var(--titre); text-align:center; }
+.avis cite { display:block; font:700 19px/26px var(--titre); font-style:normal; letter-spacing:-.015em; }
+.avis small { display:block; font:500 14.5px/21px var(--texte); color:var(--gris); }
+.avis-pied { display:flex; align-items:center; gap:28px; flex-wrap:wrap; }
+.avis-pied .trustpilot-widget { flex:0 0 260px; min-height:52px; }
+/* Tant que le script de Trustpilot n'a pas répondu (ou s'il est bloqué par la règle de sécurité du site), le bouton ne prend pas de place : il reste le lien. */
+.avis-pied .trustpilot-widget:not(:has(iframe)) { display:none; }
+.avis-lien { font:700 18px/28px var(--texte); color:#fff; text-underline-offset:4px; }
+.avis-lien:hover { color:var(--tp); }
+.avis-note { font:500 15px/24px var(--texte); color:rgba(255,255,255,.62); max-width:60em; margin:22px 0 0; }
+.etapes.quatre { grid-template-columns:repeat(4, minmax(0, 1fr)); }
+.source { font:500 16px/28px var(--texte); color:var(--gris); }
+@media (max-width: 1180px) { .etapes.quatre { grid-template-columns:repeat(2, minmax(0, 1fr)); row-gap:40px; } }
+@media (max-width: 700px) { .etapes.quatre { grid-template-columns:1fr; } section.avis-bloc { margin-top:96px; padding:64px 0 56px; } .avis-tete { display:block; } .avis-nav { margin-bottom:24px; } .avis li { flex-basis:84vw; padding:24px 22px 22px; } .avis blockquote { font-size:18.5px; line-height:30px; } .etoiles svg { width:26px; height:26px; } }
+@media (prefers-reduced-motion: reduce) { .avis li, .avis li:hover { transform:none; transition:none; } }

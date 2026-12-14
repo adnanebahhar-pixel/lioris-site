@@ -13,6 +13,7 @@ var R=[['Juste.','Le double produit est bien là\u00a0: 2 × 3x × 5 = 30x.',tru
 ['Double produit oublié.','(a + b)² n’est pas a² + b². Il manque 2ab, ici 30x.',false],
 ['Double produit compté une fois.','3x × 5 = 15x, mais il apparaît deux fois dans le développement\u00a0: 30x.',false],
 ['Carré appliqué à x seulement.','(3x)² = 9x², pas 3x². Le 3 est au carré, lui aussi.',false]];
+var es=document.querySelector('.essai');if(es&&es.getAttribute('data-verdicts')){try{R=JSON.parse(es.getAttribute('data-verdicts'));}catch(e){}}
 var v=document.querySelector('.verdict'),bs=document.querySelectorAll('.choix button');
 Array.prototype.forEach.call(bs,function(b){b.addEventListener('click',function(){
  Array.prototype.forEach.call(bs,function(x){x.setAttribute('aria-pressed','false');var o=x.querySelector('svg');if(o)o.remove();});b.setAttribute('aria-pressed','true');
@@ -21,4 +22,18 @@ Array.prototype.forEach.call(bs,function(b){b.addEventListener('click',function(
  v.innerHTML='<p class="nom'+(r[2]?' ok':'')+'"><span class="ecrit2">'+r[0]+'</span></p><p>'+r[1]+'</p>';
 });});
 var ap=document.querySelector('.apercu');if(ap)ap.addEventListener('click',function(){var o=document.body.classList.toggle('marques');ap.textContent=(o?'Masquer':'Afficher')+' les marques « à confirmer »';});
+var tr=document.querySelector('.avis');if(tr){
+ document.documentElement.classList.add('avis-pret');
+ var pasA=function(){var a=tr.querySelectorAll('li');return a.length>1?a[1].offsetLeft-a[0].offsetLeft:tr.clientWidth;};
+ var vaA=function(d,doux){var max=tr.scrollWidth-tr.clientWidth,x=tr.scrollLeft+d*pasA();if(x>max+8)x=0;if(x<-8)x=max;tr.scrollTo({left:x,behavior:doux===false?'auto':'smooth'});};
+ var seul=null,vu=false,dessus=false,stop=function(){if(seul){clearInterval(seul);seul=null;}};
+ Array.prototype.forEach.call(document.querySelectorAll('.avis-nav button'),function(b){b.addEventListener('click',function(){stop();vaA(+b.getAttribute('data-sens'));});});
+ ['pointerdown','touchstart','wheel','keydown'].forEach(function(e){tr.addEventListener(e,stop,{passive:true});});
+ tr.addEventListener('pointerenter',function(){dessus=true;});tr.addEventListener('pointerleave',function(){dessus=false;});
+ var calme=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!calme&&location.hash!=='#fige'&&'IntersectionObserver' in window){
+  new IntersectionObserver(function(en){vu=en[0].isIntersecting;},{threshold:.5}).observe(tr);
+  seul=setInterval(function(){if(vu&&!dessus&&!document.hidden)vaA(1);},5200);
+ }
+}
 })();
