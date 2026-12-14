@@ -482,3 +482,47 @@ section.avis-bloc { --tp:#00B67A; margin-top:160px; padding:96px 0 88px; backgro
 @media (max-width: 1180px) { .etapes.quatre { grid-template-columns:repeat(2, minmax(0, 1fr)); row-gap:40px; } }
 @media (max-width: 700px) { .etapes.quatre { grid-template-columns:1fr; } section.avis-bloc { margin-top:96px; padding:64px 0 56px; } .avis-tete { display:block; } .avis-nav { margin-bottom:24px; } .avis li { flex-basis:84vw; padding:24px 22px 22px; } .avis blockquote { font-size:18.5px; line-height:30px; } .etoiles svg { width:26px; height:26px; } }
 @media (prefers-reduced-motion: reduce) { .avis li, .avis li:hover { transform:none; transition:none; } }
+
+/* ---------- Téléphone et tablette : passe du 2026-12-14 (simulation Playwright, 13 pages, 7 appareils) ---------- */
+/* Doigt : liens du menu et logo assez hauts, sur tous les écrans. */
+.haut a.l { padding:14px 0; }
+.logo { padding:7px 0; }
+.carte .titre span { font-size:12px; }
+.avis-lien { display:inline-block; padding:10px 0; }
+/* Sources : les liens restent dans la phrase, au lieu de passer chacun à la ligne. */
+.source a, main p.source > a { display:inline; padding:0; }
+/* Titre de fin : il tient dans sa colonne sur un écran de tablette couchée. */
+@media (min-width: 1181px) and (max-width: 1400px) { .fin h2 { font-size:clamp(36px, 3.6vw, 50px); } }
+/* Tablette (de 700 à 1180 px) : ce n'est plus la mise en page du téléphone. */
+@media (min-width: 700px) and (max-width: 1180px) {
+  :root { --marge:44px; --droite:32px; }
+  .hero-bas { grid-template-columns:minmax(0, .82fr) minmax(0, 1.18fr); gap:36px; align-items:start; }
+  .etapes { grid-template-columns:repeat(3, minmax(0, 1fr)); border-top:1.5px solid var(--ink); }
+  .etapes li { padding:30px 24px 0 0; margin-bottom:0; } .etapes li:before { top:-6px; }
+  .etapes.quatre { grid-template-columns:repeat(2, minmax(0, 1fr)); row-gap:40px; }
+  .btn { width:auto; min-width:300px; text-align:center; }
+  .hero .btn { min-width:0; width:100%; }
+  .haut .btn { min-width:0; width:auto; }
+  section { padding-top:104px; } section.grande { padding-top:128px; }
+}
+@media (min-width: 860px) and (max-width: 1180px) {
+  .deux { grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:44px; }
+  .fin .col { grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:44px; }
+  .toile svg { min-width:0; }
+}
+/* Téléphone : les avis. Plus de fondu sur le texte, la carte suivante dépasse un peu, toutes les cartes ont la même hauteur. */
+@media (max-width: 700px) {
+  .avis { -webkit-mask-image:none; mask-image:none; align-items:stretch; gap:14px; }
+  .avis li, .avis li.long { flex-basis:78vw; }
+  .avis-pied { gap:14px 28px; }
+  /* La toile tient dans l'écran : plus de défilement de côté dans la carte. Les noms des crans sont dans le texte d'à côté. */
+  .toile { overflow-x:visible; } .toile svg { min-width:0; }
+  .toile svg text { font-size:21px; } .toile svg text[paint-order] { display:none; } .toile svg text[font-size="11.5"] { display:none; }
+}
+/* Très petit téléphone (320 à 380 px). */
+@media (max-width: 380px) {
+  .h1-prix { font-size:35px; }
+  .copie .q0 { font-size:24px; line-height:28px; }
+  .copie .ligne { font-size:24px; }
+  .avis blockquote { font-size:17.5px; line-height:28px; }
+}
