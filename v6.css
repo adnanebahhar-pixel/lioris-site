@@ -490,10 +490,20 @@ section.avis-bloc { --tp:#00B67A; margin-top:160px; padding:96px 0 88px; backgro
 .carte .titre span { font-size:12px; }
 .avis-lien { display:inline-block; padding:10px 0; }
 .haut a.l.blog { padding-left:6px; padding-right:6px; }
+/* Copie d'élève : quand l'énoncé ou la ligne entourée est long, le mot du professeur descend d'un cran. */
+.appr.bas { top:126px; }
+.copie .q0.bas { top:324px; }
 /* Sources : les liens restent dans la phrase, au lieu de passer chacun à la ligne. */
 .source a, main p.source > a { display:inline; padding:0; }
 /* Titre de fin : il tient dans sa colonne sur un écran de tablette couchée. */
 @media (min-width: 1181px) and (max-width: 1400px) { .fin h2 { font-size:clamp(36px, 3.6vw, 50px); } }
+/* Tablette couchée et petit ordinateur (de 1181 à 1439 px) : la copie est plus large, son en-tête ne passe plus sur la note. */
+@media (min-width: 1181px) and (max-width: 1439px) {
+  .hero-bas { grid-template-columns:minmax(0, .72fr) minmax(0, 1.28fr); gap:40px; }
+  .copie { width:94%; }
+  .copie .tete { font-size:22px; gap:14px; padding-right:144px; }
+  .appr { width:176px; font-size:20px; line-height:23px; }
+}
 /* Tablette (de 700 à 1180 px) : ce n'est plus la mise en page du téléphone. */
 @media (min-width: 700px) and (max-width: 1180px) {
   :root { --marge:44px; --droite:32px; }
