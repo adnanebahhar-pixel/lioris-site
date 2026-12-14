@@ -447,6 +447,8 @@ footer nav { display:flex; flex-wrap:wrap; gap:6px 24px; }
 .par-sem b { font-weight:700; }
 
 /* Avis (2026-12-14) : bande sombre sur toute la largeur, cartes blanches, étoiles vertes (le vert de Trustpilot). Leur logo n'est pas recopié : il est dans leur bouton officiel. */
+/* La rangée d'avis va jusqu'au bord droit de la fenêtre : la page ne doit pas pour autant défiler de côté, quelle que soit la largeur de la barre de défilement. */
+html, body { overflow-x:clip; }
 section.avis-bloc { --tp:#00B67A; margin-top:160px; padding:96px 0 88px; background:var(--ink); color:#fff; box-shadow:0 0 0 100vmax var(--ink); clip-path:inset(0 -100vmax); }
 .avis-tete { display:flex; justify-content:space-between; align-items:flex-end; gap:32px; }
 .avis-tete h2 { max-width:16em; margin-bottom:20px; color:#fff; }
@@ -456,7 +458,7 @@ section.avis-bloc { --tp:#00B67A; margin-top:160px; padding:96px 0 88px; backgro
 .avis-nav button { width:60px; height:60px; border-radius:50%; border:1.5px solid rgba(255,255,255,.7); background:transparent; color:#fff; font:700 22px/1 var(--titre); cursor:pointer; transition:background-color .15s ease, color .15s ease, border-color .15s ease, transform .16s cubic-bezier(.23,1,.32,1); }
 .avis-nav button:hover { background:var(--tp); border-color:var(--tp); color:#fff; }
 .avis-nav button:active { transform:scale(.94); }
-.avis { list-style:none; margin:0 0 0 -24px; width:calc(100vw - var(--marge) - 26px); padding:8px 24px 40px; display:flex; align-items:flex-start; gap:24px; overflow-x:auto; -webkit-mask-image:linear-gradient(to right, #000 calc(100% - 96px), transparent); mask-image:linear-gradient(to right, #000 calc(100% - 96px), transparent); scroll-snap-type:x mandatory; scroll-padding-left:24px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+.avis { list-style:none; margin:0 0 0 -24px; width:calc(100vw - var(--marge) - 8px); padding:8px 24px 40px; display:flex; align-items:flex-start; gap:24px; overflow-x:auto; -webkit-mask-image:linear-gradient(to right, #000 calc(100% - 96px), transparent); mask-image:linear-gradient(to right, #000 calc(100% - 96px), transparent); scroll-snap-type:x mandatory; scroll-padding-left:24px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
 .avis::-webkit-scrollbar { display:none; }
 .avis li { flex:0 0 min(440px, 82vw); scroll-snap-align:start; display:flex; flex-direction:column; padding:30px 32px 28px; background:#fff; color:var(--ink); border-radius:10px; border-top:5px solid var(--tp); transition:transform .4s cubic-bezier(.23,1,.32,1); }
 .avis li:hover { transform:translateY(-5px); }
