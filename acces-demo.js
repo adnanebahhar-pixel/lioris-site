@@ -14,8 +14,8 @@ const PAGE_PROF = { type: 'professeur', prenom: 'Hugo', eleves: [{ id: E1, preno
   programmes: [{ id: G1, cle: 'maths-premiere-terminale-24h', objectif: 'Tenir les dérivées', seances: [{ id: S3, numero: 3, quand: iso(2), duree_min: 120, etat: 'prévue', present: null, visio: null, compte_rendu: null }] }] }] };
 const REP_COURT = {}; ['A3', 'T2', 'T5', 'T7', 'T11', 'A6', 'T9'].forEach((id) => { REP_COURT[id] = { k: 'ok', s: 20 }; }); REP_COURT.T7 = { k: 'bad0', s: 30 }; REP_COURT.A1 = { k: 'bad1', s: 30 };
 const PAGE_PARENT = { type: 'parent', prenom: 'Nadia', eleves: [{ id: E1, prenom: 'Léa', classe: 'Terminale', tests: [{ cle: 'maths-premiere-terminale', niveau: 'T', reponses: REP_COURT, redaction: false, duree_s: 600, passe_le: iso(-2), type: 'court-6' }, { cle: 'maths-premiere-terminale', niveau: 'T', reponses: REP, redaction: false, duree_s: 2400, passe_le: iso(-45), type: 'entree' }], rendez_vous: [{ quand: iso(-17), etat: 'fait', ecrit: { texte: 'Ce qui tient : les règles de dérivation.' }, professeur: 'Hugo' }], programmes: [] }],
-  commandes: [{ packs: ['college-seconde'], mode: '1x', total_centimes: 63000, statut: 'lien créé', paye_le: null, cree_le: iso(-3), url: 'https://lioris.fr/paiement-recu.html' },
-              { packs: ['maths-premiere-terminale-24h'], mode: '1x', total_centimes: 96000, statut: 'lien créé', paye_le: null, cree_le: iso(-0.2), url: 'https://lioris.fr/paiement-recu.html' }] };
+  commandes: [{ packs: ['college-seconde'], mode: '1x', total_centimes: 62500, statut: 'lien créé', paye_le: null, cree_le: iso(-3), url: 'https://lioris.fr/paiement-recu.html' },
+              { packs: ['maths-premiere-terminale-24h'], mode: '1x', total_centimes: 95500, statut: 'lien créé', paye_le: null, cree_le: iso(-0.2), url: 'https://lioris.fr/paiement-recu.html' }] };
 
   // Planning d'exemple plus fourni pour la page du professeur : quatre eleves, une semaine remplie, la suivante entamee.
   var L0 = new Date(); L0.setHours(0, 0, 0, 0); L0.setDate(L0.getDate() - ((L0.getDay() + 6) % 7));
