@@ -151,3 +151,13 @@
 
 /* Bouton coupe (classe de prepa hors champ) : il doit se voir comme coupe. */
 .t6 .btn:disabled { opacity:.4; cursor:not-allowed; }
+
+/* Inscription, refonte du 2026-12-14 : trois écrans, une demande par écran. */
+.t6 .t-etape { margin:0 0 8px; font-weight:700; color:var(--ink); letter-spacing:.01em; }
+.t6 .t-form label .facultatif { font-weight:500; color:var(--gris); }
+.t6 button.lien { font:inherit; color:inherit; background:none; border:0; padding:10px 0; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+.t6 button.lien:focus-visible { outline:2px solid var(--bleu); outline-offset:2px; }
+.t6 main p.small > a { display:inline; padding:0; }
+.t6 .t-go + .small { margin-top:12px; }
+.t6 h1[tabindex="-1"]:focus { outline:none; }
+.t6 .t-form button[disabled] { opacity:.6; cursor:default; }

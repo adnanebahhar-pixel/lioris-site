@@ -404,7 +404,7 @@ footer nav { display:flex; flex-wrap:wrap; gap:6px 24px; }
 .js .carte { opacity:0; transform:translateY(-34px) rotate(-4deg); }
 .js .stylo .carte { opacity:1; transform:rotate(.9deg); transition:opacity .35s ease 2.7s, transform .75s cubic-bezier(.23,1,.32,1) 2.7s; }
 .js .tampon { opacity:0; transform:rotate(-9deg) scale(1.25); }
-.js .stylo .tampon { opacity:.86; transform:rotate(-3.5deg); transition:opacity .15s ease 3.5s, transform .22s cubic-bezier(.23,1,.32,1) 3.5s; }
+.js .stylo .tampon { opacity:.86; transform:rotate(-3.5deg); transition:opacity .15s ease .8s, transform .22s cubic-bezier(.23,1,.32,1) .8s; }   /* audit du 2026-12-14 : « gratuit, sans carte bancaire » visible en moins d'une seconde, au lieu de 3,5 s */
 .js .pose { opacity:0; transform:translateY(28px) rotate(0deg); }
 .js .pose.stylo { opacity:1; transform:rotate(var(--r, 0deg)); transition:opacity .4s ease, transform .8s cubic-bezier(.23,1,.32,1); }
 .essai { --r:-.5deg; } .rapport { --r:.7deg; } .propre { --r:1.4deg; }

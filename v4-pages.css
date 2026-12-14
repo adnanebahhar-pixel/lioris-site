@@ -270,3 +270,6 @@ html:not(.onglets) .niveaux { display:none; }
 .contenu .c-liste a { color:var(--ink); text-decoration:none; font-size:18px; }
 .contenu .c-liste a:hover { color:var(--cta); }
 .contenu .c-liste span { display:block; font-size:14px; color:var(--muted); margin-top:2px; }
+
+/* Passe téléphone du 2026-12-14 : le lien du menu des pages légales est assez haut pour le doigt. */
+.lien-nav { display:inline-block; padding:10px 0; }

@@ -24,24 +24,26 @@ function majPrepa(){var a=v('fp'),ch=choixPrepa(),m=document.getElementById('fms
  var deux=PACKS.some(function(k){var G=window.DIAGS[k];return niveauPrepa(G,false)!==niveauPrepa(G,true);});
  document.getElementById('fm-z').hidden=!(deux&&ch&&ch.c[2]===1&&a!=='T');
  if(ch&&ch.refus.length){var noms=ch.refus.map(function(k){return P.noms[window.DIAGS[k].matiere];}),pris=ch.autres.filter(function(x){return noms.indexOf(x)<0;});
-  m.innerHTML='Nous ne donnons pas de cours de '+L.esc(noms.join(' ni de '))+' en '+L.esc(ch.c[1])+'. '+(pris.length?'Dans cette classe, nous prenons : '+pris.map(function(x){return '<a href="inscription.html?pack='+x+'-prepa'+(MOI?'&qui=moi':'')+'">'+L.esc(P.noms[x])+'</a>';}).join(', ')+'.':'Nous ne prenons pas cette classe pour l\'instant.');
+  m.innerHTML='Nous ne donnons pas de cours de '+L.esc(noms.join(' ni de '))+' en '+L.esc(ch.c[1])+'. '+(pris.length?'Dans cette classe, nous prenons : '+pris.map(function(x){return '<a href="inscription.html?pack='+x+'-prepa'+(MOI?'&qui=moi':'')+'">'+L.esc(P.noms[x])+'</a>';}).join(', ')+'.':'Nous ne prenons pas cette classe pour l\'instant. <a href="index.html">Revenir à l\'accueil</a>.');
   m.hidden=false;b.disabled=true;}
  else{m.hidden=true;m.textContent='';b.disabled=false;}}
-var h='<header class="t-couv"><p class="etiquette">Gratuit. Sans carte bancaire. Aucune obligation.</p><h1 class="t-titre">'+(plusieurs?'Vos '+PACKS.length+' tests':L.esc(D.titre))+'</h1></header>'+
- (plusieurs?'<p class="t-note" style="margin:0 0 32px">'+NOMS.map(L.esc).join(' · ')+'</p>':'')+
- '<p class="lead">'+(MOI?'Vous passez '+(plusieurs?'les tests, ':'le test, ')+dureeTxt+'. Vous retrouvez la carte des erreurs sur votre page personnelle. Un professeur vous l\'explique en visio et, si c\'est utile, vous propose un programme. Vous êtes libre de ne pas donner suite.'
-   :'Vous inscrivez votre enfant. Il passe '+(plusieurs?'les tests, ':'le test, ')+dureeTxt+'. Vous retrouvez la carte des erreurs sur votre page personnelle. Un professeur vous l\'explique en visio et, si c\'est utile, vous propose un programme. Vous êtes libre de ne pas donner suite.')+'</p>'+
+var h='<header class="t-couv"><p class="etiquette">Gratuit. Sans carte bancaire. Aucune obligation.</p><h1 class="t-titre moyen">'+(MOI?'Recevez la carte de vos erreurs.':'Recevez la carte de ses erreurs.')+'</h1></header>'+
+ '<p class="t-note" style="margin:0 0 32px">'+NOMS.map(L.esc).join(' · ')+'</p>'+
+ '<p class="lead">'+(MOI?'Vous passez '+(plusieurs?'les tests, ':'le test, ')+dureeTxt+'. Un professeur vous explique la carte en visio, en 30 minutes. S\'il vous faut le programme, le professeur vous le propose. Vous décidez.'
+   :'Votre enfant passe '+(plusieurs?'les tests, ':'le test, ')+dureeTxt+'. Un professeur vous explique la carte en visio, en 30 minutes. S\'il a besoin du programme, le professeur vous le propose. Vous décidez.')+'</p>'+
+ '<p class="small t-etape">Étape 1 sur 3 : vos coordonnées.</p>'+
  '<form id="f" class="t-form"><label for="pp">Votre prénom</label><input id="pp" type="text" required autocomplete="given-name" maxlength="40" pattern="[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ \'’.\\-]{0,39}" title="Des lettres seulement, 40 au plus">'+
  '<label for="em">Votre email</label><input id="em" type="email" required autocomplete="email">'+
- '<label for="tel">Votre téléphone</label><input id="tel" type="tel" autocomplete="tel" maxlength="20" pattern="[0-9+ ().\\-]{6,20}" title="Des chiffres, 6 à 20 caractères">'+
+ '<label for="tel">Votre téléphone <span class="facultatif">(facultatif)</span></label><input id="tel" type="tel" autocomplete="tel" maxlength="20" pattern="[0-9+ ().\\-]{6,20}" title="Des chiffres, 6 à 20 caractères" aria-describedby="tel-aide"><p class="small" id="tel-aide" style="margin:8px 0 0">Il sert à vous joindre au sujet du test, par appel ou par messagerie.</p>'+
  (MOI?'':'<label for="pe">Prénom de votre enfant</label><input id="pe" type="text" required maxlength="40" pattern="[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ \'’.\\-]{0,39}" title="Des lettres seulement, 40 au plus">')+
  (PREPA?champPrepa():'<label for="cl">'+(MOI?'Votre classe':'Sa classe')+'</label><select id="cl" required><option value="">Choisir</option>'+D.classes.map(function(c){return '<option value="'+c[1]+'">'+L.esc(c[0])+'</option>';}).join('')+'</select>')+
  '<label class="check"><input type="checkbox" id="c1" required><span>'+(MOI?'J\'ai 18 ans ou plus, et j\'accepte que mes réponses soient utilisées pour préparer le rendez-vous. Si vous avez moins de 18 ans, c\'est à votre parent de remplir ce formulaire. ':'Je suis le parent ou le représentant légal de l\'élève, et j\'accepte que ses réponses soient utilisées pour préparer le rendez-vous. ')+'<a href="confidentialite.html" target="_blank" rel="noopener">Lire la politique de confidentialité</a>.</span></label>'+
- '<p class="small" style="margin-top:10px">Nous vous recontactons par email, téléphone ou messagerie au sujet '+(plusieurs?'de ces tests':'de ce test')+'. Vous pouvez demander l\'arrêt à tout moment à contact@lioris.fr.</p>'+
+ '<p class="small" style="margin-top:10px">Nous vous écrivons au sujet '+(plusieurs?'de ces tests':'de ce test')+' par email, et au besoin par téléphone ou messagerie. Si vous ne donnez pas suite : un email et un appel, pas plus. Vous pouvez demander l\'arrêt à tout moment à contact@lioris.fr.</p>'+
  '<p class="t-go"><button class="btn" type="submit">Continuer : choisir le créneau</button></p>'+
- '<p class="small" style="margin-top:12px">Étape suivante : le créneau du rendez-vous, puis '+(plusieurs?'les tests':'le test')+'. Sans carte bancaire. Aucune obligation.</p></form>';
+ '<p class="t-note" id="envoi" role="alert" hidden></p>'+
+ '<p class="small" style="margin-top:12px">Ensuite : le créneau du rendez-vous, puis '+(plusieurs?'les tests':'le test')+'.</p></form>';
 app.innerHTML=h;
-var AGENDA='https://cal.com/lioris/rendez-vous-de-resultats',CRENEAU='à choisir dans l\'agenda';
+var AGENDA='https://cal.com/lioris/rendez-vous-de-resultats',CRENEAU='à choisir dans l\'agenda',EMAIL='',PARENT='',ETAPE='lioris_etape_'+window.PACK;
 function v(i){var e=document.getElementById(i);return e?e.value:'';}
 if(PREPA){['fp','fv','fm'].forEach(function(i){document.getElementById(i).addEventListener('change',majPrepa);});}
 document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
@@ -51,17 +53,42 @@ document.getElementById('f').addEventListener('submit',function(e){e.preventDefa
  PACKS.forEach(function(k){var G=window.DIAGS[k],mot=classe.split(/[ ,]/)[0],c=PREPA?[classe,niveauPrepa(G,CH.avance)]:(k===window.PACK)?[classe,v('cl')]:(G.classes.filter(function(x){return x[0]===classe;})[0]||G.classes.filter(function(x){return x[0].split(/[ ,]/)[0]===mot;})[0]||[classe,null]);
   try{localStorage.setItem('lioris_inscription_'+k,JSON.stringify({parent:v('pp'),email:v('em'),tel:v('tel'),eleve:eleve,niveau:c[1],classe:classe,creneau:CRENEAU,contact:true,qui:MOI?'moi':'enfant',date:new Date().toISOString()}));}catch(e){}});
  try{sessionStorage.setItem('lioris_file',JSON.stringify(SUITE));}catch(e){}
+ EMAIL=v('em');PARENT=v('pp');
+ // Audit du 2026-12-14, rang 1 : on attend la reponse de la base avant d'afficher l'ecran suivant. Si elle refuse ou ne repond pas, le parent
+ // reste sur le formulaire, ses saisies gardees, avec un message vrai. Sans base branchee (essais), on avance comme avant.
+ var B=document.querySelector('#f button[type=submit]'),M=document.getElementById('envoi'),libelle=B.textContent;
+ B.disabled=true;B.textContent='Envoi en cours';M.hidden=true;
  if(window.CRM)window.CRM.inscription({parent:v('pp'),email:v('em'),tel:v('tel'),eleve:eleve,niveau:nivP,classe:classe,creneau:CRENEAU,contact:true,accord:document.getElementById('c1').checked,packs:PACKS,qui:MOI?'moi':'enfant',origine:'site'});
- var EMAIL=v('em');
- // Etape 2 : le creneau du rendez-vous, choisi dans l'agenda Cal.com (rien n'est passe dans l'adresse : le parent redonne son nom et son email a Cal.com).
- app.innerHTML='<header class="t-couv"><p class="etiquette">Inscription enregistrée.</p><h1 class="t-titre moyen">Choisissez le créneau du rendez-vous</h1></header>'+
-  '<p class="lead">'+(MOI?'Un professeur vous explique vos résultats en visio. ':'Un professeur vous explique les résultats de votre enfant en visio. ')+'Prenez un créneau qui laisse le temps de passer '+(plusieurs?'les tests':'le test')+' avant.</p>'+
-  // Constat du 2026-11-26 (essai d'ad) : l'email du lien est arrive dans les indesirables, et l'agenda a recu une autre adresse que l'inscription.
-  '<p class="t-note"><b>Regardez vos emails.</b> Le lien '+(plusieurs?'des tests':'du test')+' part à <b>'+L.esc(EMAIL)+'</b>. S\'il n\'est pas dans votre boîte de réception, ouvrez le dossier « Indésirables » ou « Spam », puis cliquez sur « Non spam ».</p>'+
-  '<p class="t-note" style="margin-bottom:32px"><b>Dans l\'agenda, donnez cette même adresse email.</b> C\'est elle qui relie le rendez-vous à votre inscription.</p>'+
-  '<iframe class="agenda" title="Choisir le créneau du rendez-vous" src="'+AGENDA+'?theme=light"></iframe>'+
+ var base=!!(window.CRM&&window.CRM.enLigne&&window.CRM.enLigne()),att=(window.CRM&&window.CRM.attente)||Promise.resolve(null);
+ Promise.race([att,new Promise(function(r){setTimeout(function(){r(null);},15000);})]).then(function(j){
+  if(base&&!j){B.disabled=false;B.textContent=libelle;M.innerHTML='<b>L\'inscription n\'est pas partie.</b> Vérifiez votre connexion, puis appuyez de nouveau sur le bouton. Si cela continue, écrivez à contact@lioris.fr.';M.hidden=false;return;}
+  try{sessionStorage.setItem(ETAPE,'2');}catch(e){}
+  ecranCreneau();});});
+// Etape 2 : le creneau du rendez-vous, choisi dans l'agenda Cal.com. Depuis le 2026-12-14 (ok d'ad), le prenom et l'email du parent sont passes a l'agenda
+// pour le preremplir : plus de double saisie, et la meme adresse des deux cotes. La politique de confidentialite le dit.
+// Une seule demande par ecran (audit du 2026-12-14) : l'ecran 2 ne parle que du creneau, l'ecran 3 que du test.
+// Constat du 2026-11-26 (essai d'ad) : l'email du lien est arrive dans les indesirables, et l'agenda a recu une autre adresse que l'inscription.
+function ecranCreneau(){
+ app.innerHTML='<header class="t-couv"><p class="etiquette">Inscription enregistrée. Étape 2 sur 3.</p><h1 class="t-titre moyen" tabindex="-1">Choisissez le créneau du rendez-vous</h1></header>'+
+  '<p class="lead">'+(MOI?'Un professeur vous explique vos résultats en visio, en 30 minutes. ':'Un professeur vous explique les résultats de votre enfant en visio, en 30 minutes. ')+'Prenez un créneau qui laisse le temps de passer '+(plusieurs?'les tests':'le test')+' avant.</p>'+
+  '<p class="t-note" style="margin-bottom:32px">Votre prénom et votre email sont déjà remplis dans l\'agenda. Gardez la même adresse : <b>'+L.esc(EMAIL)+'</b>. Elle relie le rendez-vous à votre inscription.</p>'+
+  '<iframe class="agenda" title="Choisir le créneau du rendez-vous" src="'+AGENDA+'?theme=light&name='+encodeURIComponent(PARENT)+'&email='+encodeURIComponent(EMAIL)+'"></iframe>'+
   '<p class="small">L\'agenda ne s\'affiche pas ? <a href="'+AGENDA+'" target="_blank" rel="noopener">Ouvrez-le dans un nouvel onglet</a>. Vous pourrez déplacer ce créneau depuis l\'email de confirmation.</p>'+
-  '<p class="t-go"><a class="btn" href="test.html?pack='+window.PACK+'">'+(plusieurs?'Passer au premier test':'Passer au test')+'</a></p>'+
-  '<p class="small">Vous pouvez aussi '+(plusieurs?'passer les tests':'passer le test')+' d\'abord et réserver ensuite.</p>';
- window.scrollTo(0,0);});
+  '<p class="t-go"><button class="btn" type="button" id="suite">Continuer vers '+(plusieurs?'les tests':'le test')+'</button></p>'+
+  '<p class="small">Vous pouvez aussi '+(plusieurs?'passer les tests':'passer le test')+' d\'abord et réserver ensuite.</p>'+
+  '<p class="small" style="margin-top:24px">Le lien '+(plusieurs?'des tests':'du test')+' part aussi à votre adresse email. S\'il n\'arrive pas, regardez le dossier « Indésirables » ou « Spam ».</p>';
+ document.getElementById('suite').addEventListener('click',function(){try{sessionStorage.setItem(ETAPE,'3');}catch(e){}ecranTest();});arrive('Créneau du rendez-vous');}
+function ecranTest(){
+ app.innerHTML='<header class="t-couv"><p class="etiquette">Étape 3 sur 3.</p><h1 class="t-titre moyen" tabindex="-1">'+(plusieurs?'Passez au premier test':'Passez au test')+'</h1></header>'+
+  '<p class="lead">'+(plusieurs?'Un test par matière. ':'Le test dure '+dureeTxt+'. ')+(MOI?'Vous pouvez le passer maintenant, ou plus tard depuis le lien reçu par email.':'Votre enfant peut le passer maintenant, ou plus tard depuis le lien reçu par email.')+'</p>'+
+  '<p class="t-go" style="margin-top:0"><a class="btn" href="test.html?pack='+window.PACK+'">'+(plusieurs?'Passer au premier test':'Passer au test')+'</a></p>'+
+  '<p class="t-note">Le lien '+(plusieurs?'des tests':'du test')+' part à <b>'+L.esc(EMAIL)+'</b>. S\'il n\'est pas dans votre boîte de réception, ouvrez le dossier « Indésirables » ou « Spam », puis cliquez sur « Non spam ».</p>'+
+  '<p class="small" style="margin-top:32px"><button type="button" class="lien" id="retour">Revenir à l\'agenda</button></p>';
+ document.getElementById('retour').addEventListener('click',function(){try{sessionStorage.setItem(ETAPE,'2');}catch(e){}ecranCreneau();});arrive('Passer au test');}
+// A chaque ecran : haut de page, titre d'onglet a jour, et le titre de l'ecran recoit le focus pour les lecteurs d'ecran (audit, rang 12).
+function arrive(t){document.title=t+' | Lioris';window.scrollTo(0,0);var h1=app.querySelector('h1');if(h1)h1.focus({preventScroll:true});}
+// Retour sur la page apres l'inscription (retour arriere, rechargement) : on rouvre l'ecran ou le parent en etait, au lieu d'un formulaire vide
+// qui creerait une deuxieme fiche (audit, rang 2). La fiche gardee dans le navigateur dit que l'inscription a bien eu lieu.
+(function(){var e=null,g=null;try{e=sessionStorage.getItem(ETAPE);g=JSON.parse(localStorage.getItem('lioris_inscription_'+window.PACK)||'null');}catch(x){}
+ if((e==='2'||e==='3')&&g&&g.email){EMAIL=g.email;PARENT=g.parent||'';if(e==='3')ecranTest();else ecranCreneau();}})();
 })();
