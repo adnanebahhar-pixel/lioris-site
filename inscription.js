@@ -27,17 +27,21 @@ function majPrepa(){var a=v('fp'),ch=choixPrepa(),m=document.getElementById('fms
   m.innerHTML='Nous ne donnons pas de cours de '+L.esc(noms.join(' ni de '))+' en '+L.esc(ch.c[1])+'. '+(pris.length?'Dans cette classe, nous prenons : '+pris.map(function(x){return '<a href="inscription.html?pack='+x+'-prepa'+(MOI?'&qui=moi':'')+'">'+L.esc(P.noms[x])+'</a>';}).join(', ')+'.':'Nous ne prenons pas cette classe pour l\'instant. <a href="index.html">Revenir à l\'accueil</a>.');
   m.hidden=false;b.disabled=true;}
  else{m.hidden=true;m.textContent='';b.disabled=false;}}
+// Apres le bac, l'eleve est souvent majeur : son accord compte, celui du parent ne suffit plus.
+var SUP=PACKS.some(function(k){return /-(prepa|bts|superieur)$/.test(k);});
 var h='<header class="t-couv"><p class="etiquette">Gratuit. Sans carte bancaire. Aucune obligation.</p><h1 class="t-titre moyen">'+(MOI?'Recevez la carte de vos erreurs.':'Recevez la carte de ses erreurs.')+'</h1></header>'+
  '<p class="t-note" style="margin:0 0 32px">'+NOMS.map(L.esc).join(' · ')+'</p>'+
  '<p class="lead">'+(MOI?'Vous passez '+(plusieurs?'les tests, ':'le test, ')+dureeTxt+'. Un professeur vous explique la carte en visio, en 30 minutes. S\'il vous faut le programme, le professeur vous le propose. Vous décidez.'
    :'Votre enfant passe '+(plusieurs?'les tests, ':'le test, ')+dureeTxt+'. Un professeur vous explique la carte en visio, en 30 minutes. S\'il a besoin du programme, le professeur vous le propose. Vous décidez.')+'</p>'+
+ // L'appareil est dit des le premier ecran (audit du 2026-12-16) : beaucoup de parents s'inscrivent depuis leur telephone.
+ '<p class="t-note" style="margin:0 0 32px"><b>'+(plusieurs?'Les tests se passent':'Le test se passe')+' sur un ordinateur ou une tablette.</b> Vous êtes sur téléphone ? Inscrivez-vous maintenant, le lien arrive par email.</p>'+
  '<p class="small t-etape">Étape 1 sur 3 : vos coordonnées.</p>'+
  '<form id="f" class="t-form"><label for="pp">Votre prénom</label><input id="pp" type="text" required autocomplete="given-name" maxlength="40" pattern="[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ \'’.\\-]{0,39}" title="Des lettres seulement, 40 au plus">'+
  '<label for="em">Votre email</label><input id="em" type="email" required autocomplete="email">'+
  '<label for="tel">Votre téléphone <span class="facultatif">(facultatif)</span></label><input id="tel" type="tel" autocomplete="tel" maxlength="20" pattern="[0-9+ ().\\-]{6,20}" title="Des chiffres, 6 à 20 caractères" aria-describedby="tel-aide"><p class="small" id="tel-aide" style="margin:8px 0 0">Il sert à vous joindre au sujet du test, par appel ou par messagerie.</p>'+
  (MOI?'':'<label for="pe">Prénom de votre enfant</label><input id="pe" type="text" required maxlength="40" pattern="[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ \'’.\\-]{0,39}" title="Des lettres seulement, 40 au plus">')+
  (PREPA?champPrepa():'<label for="cl">'+(MOI?'Votre classe':'Sa classe')+'</label><select id="cl" required><option value="">Choisir</option>'+D.classes.map(function(c){return '<option value="'+c[1]+'">'+L.esc(c[0])+'</option>';}).join('')+'</select>')+
- '<label class="check"><input type="checkbox" id="c1" required><span>'+(MOI?'J\'ai 18 ans ou plus, et j\'accepte que mes réponses soient utilisées pour préparer le rendez-vous. Si vous avez moins de 18 ans, c\'est à votre parent de remplir ce formulaire. ':'Je suis le parent ou le représentant légal de l\'élève, et j\'accepte que ses réponses soient utilisées pour préparer le rendez-vous. ')+'<a href="confidentialite.html" target="_blank" rel="noopener">Lire la politique de confidentialité</a>.</span></label>'+
+ '<label class="check"><input type="checkbox" id="c1" required><span>'+(MOI?'J\'ai 18 ans ou plus, et j\'accepte que mes réponses soient utilisées pour préparer le rendez-vous. Si vous avez moins de 18 ans, c\'est à votre parent de remplir ce formulaire. ':SUP?'Je suis le parent de l\'élève, ou son représentant légal s\'il est mineur. S\'il est majeur, il est d\'accord pour passer '+(plusieurs?'ces tests':'ce test')+' et pour que j\'en voie les résultats. J\'accepte que ses réponses soient utilisées pour préparer le rendez-vous. ':'Je suis le parent ou le représentant légal de l\'élève, et j\'accepte que ses réponses soient utilisées pour préparer le rendez-vous. ')+'<a href="confidentialite.html" target="_blank" rel="noopener">Lire la politique de confidentialité</a>.</span></label>'+
  '<p class="small" style="margin-top:10px">Nous vous écrivons au sujet '+(plusieurs?'de ces tests':'de ce test')+' par email, et au besoin par téléphone ou messagerie. Si vous ne donnez pas suite : un email et un appel, pas plus. Vous pouvez demander l\'arrêt à tout moment à contact@lioris.fr.</p>'+
  '<p class="t-go"><button class="btn" type="submit">Continuer : choisir le créneau</button></p>'+
  '<p class="t-note" id="envoi" role="alert" hidden></p>'+
@@ -82,6 +86,7 @@ function ecranCreneau(){
 function ecranTest(){
  app.innerHTML='<header class="t-couv"><p class="etiquette">Étape 3 sur 3.</p><h1 class="t-titre moyen" tabindex="-1">'+(plusieurs?'Passez au premier test':'Passez au test')+'</h1></header>'+
   '<p class="lead">'+(plusieurs?'Un test par matière. ':'Le test dure '+dureeTxt+'. ')+(MOI?'Vous pouvez le passer maintenant, ou plus tard depuis le lien reçu par email.':'Votre enfant peut le passer maintenant, ou plus tard depuis le lien reçu par email.')+'</p>'+
+  '<p class="t-note" style="margin:0 0 32px"><b>Prenez un ordinateur ou une tablette.</b> Vous êtes sur téléphone ? Ouvrez plutôt le lien reçu par email sur l\'un des deux.</p>'+
   '<p class="t-go" style="margin-top:0"><a class="btn" href="test.html?pack='+window.PACK+'">'+(plusieurs?'Passer au premier test':'Passer au test')+'</a></p>'+
   '<p class="t-note">Le lien '+(plusieurs?'des tests':'du test')+' part à <b>'+L.esc(EMAIL)+'</b>. S\'il n\'est pas dans votre boîte de réception, ouvrez le dossier « Indésirables » ou « Spam », puis cliquez sur « Non spam ».</p>'+
   '<p class="small" style="margin-top:32px"><button type="button" class="lien" id="retour">Revenir à l\'agenda</button></p>';

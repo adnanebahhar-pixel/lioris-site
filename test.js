@@ -20,6 +20,12 @@ function melange(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(M
 // (COURT.ids), sans exercice a rediger. Il n'arrive que par un lien recu par email.
 var COURT=null;
 function parId(){var par={};[D.commun,niveau].forEach(function(b){if(b&&Object.prototype.hasOwnProperty.call(D.blocs,b)&&D.blocs[b].questions)D.blocs[b].questions.forEach(function(q){par[q.id]={q:q,commun:b===D.commun&&b!==niveau};});});return par;}
+// Temps affiche pendant le test (2026-12-16) : la duree annoncee comprend l'exercice a rediger. Minutes prevues pour lui, d'apres les
+// documents diagnostic-*.md (hypotheses, a mesurer sur de vrais eleves). Avant, le compteur donnait toute la duree aux questions.
+var EXO={'maths-premiere-terminale':15,'physique-chimie':13,'physique-chimie-college-seconde':10,'maths-prepa':15,'physique-prepa':12,'chimie-prepa':12,'maths-bts':10,'physique-superieur':15,'maths-superieur':15,'chimie-superieur':15}[window.PACK]||0;
+function reste(n){var d=parseInt(D.duree,10)||0,tot=liste.length;if(!d||!tot)return 0;
+ if(COURT){var plein=(D.commun?D.blocs[D.commun].questions.length:0)+D.blocs[niveau].questions.length;return Math.max(1,Math.round(Math.max(5,Math.round(d*tot/(plein||tot)))*(tot-n)/tot));}
+ return Math.max(1,Math.round((d-EXO)*(tot-n)/tot))+(aRedaction()?EXO:0);}
 function aRedaction(){return !COURT&&!!(niveau&&D.blocs[niveau].redaction);}
 // Prepa : les questions hors du programme de la filiere de l'eleve (marquees « hors » dans les donnees du test) ne lui sont pas posees.
 function filtrer(){var fp=window.LIO_PREPA&&/-prepa$/.test(window.PACK)?window.LIO_PREPA.lire(ins.classe):null,fi=fp?fp.filiere:'-';if(D.filtre===fi)return;D.filtre=fi;
@@ -28,7 +34,7 @@ function filtrer(){var fp=window.LIO_PREPA&&/-prepa$/.test(window.PACK)?window.L
 function accueil(){filtrer();
  var avecRed=Object.keys(D.blocs).some(function(k){return D.blocs[k].redaction;});
  var plein=niveau?((D.commun?D.blocs[D.commun].questions.length:0)+D.blocs[niveau].questions.length):0,nb=COURT?COURT.ids.length:plein;
- var dureeTxt=COURT?Math.max(5,Math.round((parseInt(D.duree,10)||30)*nb/(plein||nb||1)))+' min':String(D.duree).replace(/\s*minutes?/,' min');
+ var dureeTxt=COURT?Math.max(5,Math.round((parseInt(D.duree,10)||30)*nb/(plein||nb||1)))+' min':(niveau&&EXO&&!aRedaction())?((parseInt(D.duree,10)-EXO)+' min'):String(D.duree).replace(/\s*minutes?/,' min');
  var classe=ins.classe||'';if(!classe&&niveau){var cc=D.classes.filter(function(c){return c[1]===niveau;})[0];classe=cc?cc[0]:'';}
  var moi=ins.qui==='moi';
  app.innerHTML='<header class="t-couv"><p class="etiquette">'+(COURT?'Test court. Semaine '+COURT.sem+'.':'Test gratuit'+(classe?'. '+esc(classe)+'.':'.'))+'</p>'+
@@ -58,8 +64,8 @@ document.addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||e.altKe
  if(e.key==='Enter'){var s=document.getElementById('next');if(s&&!s.disabled){e.preventDefault();s.click();}}});
 function question(){
  var it=liste[i], q=it.q, cur=rep[q.id];
- var LET='ABCDEFGH',min=parseInt(D.duree,10)||0,reste=min?Math.max(1,Math.round(min*(liste.length-i)/liste.length)):0;
- var h='<div class="t-barre"><div class="t-info"><span><b>Question '+(i+1)+'</b> sur '+liste.length+'</span>'+(reste?'<span>encore '+reste+' min environ</span>':'')+'</div>'+
+ var LET='ABCDEFGH',min=reste(i);
+ var h='<div class="t-barre"><div class="t-info"><span><b>Question '+(i+1)+'</b> sur '+liste.length+'</span>'+(min?'<span>encore '+min+' min environ'+(aRedaction()?', exercice compris':'')+'</span>':'')+'</div>'+
   '<div class="progress" role="progressbar" aria-label="Avancement du test" aria-valuemin="0" aria-valuemax="'+liste.length+'" aria-valuenow="'+i+'"><i style="transform:scaleX('+(prec/liste.length)+')"></i></div></div>'+
   '<div class="t-q"><p class="lab">'+esc(D.titre)+'</p><h1 class="q" tabindex="-1">'+fmt(q.q)+'</h1></div>';
  var bl=D.blocs[it.commun?D.commun:niveau];
@@ -83,7 +89,7 @@ function question(){
 }
 function redaction(){
  var r=D.blocs[niveau].redaction||'';
- app.innerHTML='<div class="t-barre"><div class="t-info"><span><b>Dernière étape</b></span><span>un quart d\'heure environ</span></div><div class="progress"><i></i></div></div>'+
+ app.innerHTML='<div class="t-barre"><div class="t-info"><span><b>Dernière étape</b></span><span>'+(EXO||15)+' min environ</span></div><div class="progress"><i></i></div></div>'+
  '<div class="t-q"><p class="lab">Exercice à rédiger, sur papier</p></div><div class="feuille-e papier t-feuille"><p class="lab">L\'énoncé</p><p class="t-red">'+fmt(r).replace(/\n/g,'<br>')+'</p></div>'+
  '<p class="t-consigne"><b>Consigne.</b> Rédige sur une feuille, comme sur une copie.'+(D.calculatrice.indexOf('autorisée')>=0?' Calculatrice autorisée pour cet exercice.':'')+'</p>'+
  '<p class="t-consigne">Garde ta feuille : tu la montres au professeur pendant le rendez-vous.</p><p class="t-go"><button class="btn" id="fin">Terminer le test</button></p>';
