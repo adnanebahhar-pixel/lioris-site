@@ -63,6 +63,7 @@ document.getElementById('f').addEventListener('submit',function(e){e.preventDefa
  Promise.race([att,new Promise(function(r){setTimeout(function(){r(null);},15000);})]).then(function(j){
   if(base&&!j){B.disabled=false;B.textContent=libelle;M.innerHTML='<b>L\'inscription n\'est pas partie.</b> Vérifiez votre connexion, puis appuyez de nouveau sur le bouton. Si cela continue, écrivez à contact@lioris.fr.';M.hidden=false;return;}
   try{sessionStorage.setItem(ETAPE,'2');}catch(e){}
+  if(window.lioTrace)window.lioTrace('Lead',v('em'));   // inscription envoyee : dit a Meta, seulement si le visiteur a accepte le traceur
   ecranCreneau();});});
 // Etape 2 : le creneau du rendez-vous, choisi dans l'agenda Cal.com. Depuis le 2026-12-14 (ok d'ad), le prenom et l'email du parent sont passes a l'agenda
 // pour le preremplir : plus de double saisie, et la meme adresse des deux cotes. La politique de confidentialite le dit.
