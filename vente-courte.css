@@ -1,0 +1,7 @@
+/* Pages de vente courtes (2026-12-16) : s'ajoute à v6.css et accueil-court.css. */
+.vente .ligne-prix.serre { margin-top:28px; }
+.vente .prix-bloc { margin-top:40px; }
+@media (max-width: 859px) { .vente .etapes.quatre { row-gap:0; grid-auto-rows:auto; } .vente .etapes.quatre li { min-height:0; margin-bottom:0; padding-bottom:28px; } }
+.vente .qs a { display:inline; padding:0; }
+@media (max-width: 1180px) { .vente .btn { padding-left:18px; padding-right:18px; } }
+@media (max-width: 380px) { .vente .frise i:nth-of-type(even) { font-size:0; } .vente .hero .btn, .vente .agir .btn, .vente .apres-prix .btn, .vente .fin .btn { font-size:16px; padding-left:8px; padding-right:8px; } }
