@@ -1,0 +1,34 @@
+/* Accueil court (2026-12-16) : mêmes dessins que v6.css, moins de vide et moins de texte. */
+.acc main > section:not(.avis-bloc) { padding-top:128px; }
+.acc main > section.court { padding-top:88px; }
+.acc .agir { margin:36px 0 0; }
+.acc .dit { font-size:19px; line-height:30px; margin:0 0 28px; min-height:122px; }
+.acc .dit b { display:block; font:700 26px/32px var(--titre); letter-spacing:-.02em; margin-bottom:4px; }
+.acc .docs { align-items:start; }
+.acc .ligne-prix { font-size:19px; line-height:30px; margin:44px 0 0; max-width:38em; }
+.acc .ligne-prix b { font:700 24px/32px var(--titre); letter-spacing:-.02em; display:block; }
+.acc .etiquette { max-width:none; }
+.acc .logo { white-space:nowrap; }
+/* Tablette : les deux plans restent côte à côte. */
+@media (min-width: 700px) and (max-width: 1180px) { .acc .schemas { grid-template-columns:1fr 1fr; gap:28px; } }
+@media (max-width: 859px) {
+  .acc main > section:not(.avis-bloc) { padding-top:88px; }
+  .acc main > section.court { padding-top:56px; }
+  .acc .dit { min-height:0; margin-bottom:20px; }
+  .acc .agir .btn { width:100%; }
+  /* La question d'abord, le bouton ensuite. */
+  .acc #test .deux { display:flex; flex-direction:column; align-items:stretch; gap:0; }
+  .acc #test .deux > div:first-child { display:contents; }
+  .acc #test .essai { order:1; min-height:0; margin-top:12px; } .acc #test .agir { order:2; }
+  .acc .verdict { min-height:152px; }
+}
+@media (max-width: 700px) {
+  .acc .etapes { padding-top:28px; }
+  .acc .avis { align-items:flex-start; }
+}
+@media (max-width: 380px) {
+  .acc .verdict { min-height:176px; }
+  .acc .btn { text-align:center; }
+  .acc .carte .titre b { font-size:17px; } .acc .haut .btn { padding-left:10px; padding-right:10px; font-size:14px; }
+  .acc .propre .vu { bottom:8px; right:14px; font-size:30px; } .acc .propre .vu svg { width:38px; height:28px; }
+}
