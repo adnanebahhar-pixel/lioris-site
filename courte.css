@@ -1,0 +1,64 @@
+/* Pages courtes (2026-12-16) : ce qui change par rapport à v6.css. Tout est visible sans attendre, sans animation. */
+.courte .hautc { height:72px; display:flex; align-items:center; }
+.courte .logo b { animation:none; }
+.courte section { padding:112px 0 0; }
+.courte h2 { font-weight:800; font-size:clamp(30px, 3.6vw, 50px); line-height:1.04; letter-spacing:-.035em; max-width:17em; margin-bottom:32px; }
+.courte .un { padding-top:32px; display:grid; grid-template-columns:minmax(0, 1.1fr) minmax(0, .9fr); gap:clamp(40px, 5vw, 88px); align-items:center; }
+.courte .etiquette { margin:0 0 20px; line-height:26px; }
+.courte h1 { font-size:clamp(50px, 5.3vw, 84px); line-height:.95; margin-bottom:32px; }
+.courte .sous { margin-bottom:32px; max-width:24em; }
+.courte .gages { font:600 16px/24px var(--texte); color:var(--gris); margin:14px 0 0; }
+.courte .carte { position:relative; inset:auto; width:auto; margin:0; opacity:1; padding:26px 28px 24px; font-size:18px; line-height:27px; }
+.courte .recevez { font:700 20px/28px var(--titre); letter-spacing:-.015em; margin:0 0 24px; }
+.courte .legende { position:static; margin-top:18px; font-size:14.5px; line-height:22px; }
+.courte .deuxc { display:grid; grid-template-columns:minmax(0, .85fr) minmax(0, 1.15fr); gap:clamp(32px, 5vw, 88px); align-items:start; }
+.courte .cons { font-size:20px; line-height:30px; margin:0; }
+.courte .essai { min-height:0; }
+.courte .verdict { min-height:112px; }
+.courte .apres { font:600 17px/26px var(--texte); margin:8px 0 0; background:rgba(255,254,249,.9); }
+.courte .pas { list-style:none; counter-reset:p; margin:0 0 48px; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:clamp(24px, 4vw, 64px); }
+.courte .pas li { counter-increment:p; border-top:1.5px solid var(--ink); padding-top:18px; }
+.courte .pas li:before { content:counter(p); display:block; font:800 30px/36px var(--titre); color:var(--rouge); }
+.courte .pas b { display:block; font:700 24px/30px var(--titre); letter-spacing:-.02em; margin-bottom:8px; }
+.courte .pas li > span { display:block; font-size:18px; line-height:28px; color:var(--gris); }
+.courte .prixc { margin:18px 0 0; }
+.courte .prixc strong { display:block; font:800 46px/1 var(--titre); letter-spacing:-.045em; font-variant-numeric:tabular-nums; }
+.courte .prixc span { font-size:17px; line-height:26px; }
+.courte .faits { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:clamp(24px, 4vw, 64px); font-size:18px; line-height:28px; color:var(--gris); }
+.courte .faits b { display:block; font:700 24px/30px var(--titre); letter-spacing:-.02em; color:var(--ink); margin-bottom:8px; }
+.courte .avis2 { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+.courte .avis2 li { background:var(--feuille); box-shadow:0 2px 0 rgba(23,32,58,.12), 0 20px 30px -22px rgba(23,32,58,.38); padding:26px 28px 22px; display:flex; flex-direction:column; }
+.courte .avis2 .etoiles { margin-bottom:14px; } .courte .avis2 .etoiles svg { width:22px; height:22px; fill:#00B67A; }
+.courte .avis2 blockquote { margin:0 0 18px; font:500 19px/30px var(--texte); flex:1; }
+.courte .avis2 .pastille { display:none; }
+.courte .avis2 cite { display:block; font:700 17px/24px var(--titre); font-style:normal; }
+.courte .avis2 small { display:block; font:500 14px/20px var(--texte); color:var(--gris); }
+.courte .petit { font:500 15px/24px var(--texte); color:var(--gris); margin:20px 0 0; max-width:52em; }
+.courte .qs { max-width:860px; }
+.courte .finc { margin-top:112px; padding:88px 0; background:var(--ink); color:#F5F6FA; position:relative; z-index:1; }
+.courte .finc .btn { background:#fff; color:var(--ink); } .courte .finc .gages { color:#B4BCD6; }
+.courte footer .col { border-top:1px solid #343D5C; }
+.collant { display:none; }
+@media (max-width: 859px) {
+  .courte .hautc { height:56px; }
+  .courte section { padding-top:80px; }
+  .courte .un { padding-top:12px; gap:48px; }
+  .courte .un, .courte .deuxc, .courte .pas, .courte .faits, .courte .avis2 { grid-template-columns:minmax(0, 1fr); }
+  .courte .etiquette { font-size:15.5px; line-height:22px; margin-bottom:14px; }
+  .courte h1 { font-size:clamp(38px, 11.6vw, 54px); margin-bottom:20px; }
+  .courte .sous { font-size:19px; line-height:28px; margin-bottom:24px; }
+  .courte h2 { margin-bottom:24px; }
+  .courte .btn { width:100%; min-width:0; }
+  .courte .carte { padding:22px 20px 20px; font-size:17px; line-height:25px; }
+  .courte .deuxc { gap:24px; } .courte .pas, .courte .faits { gap:28px; } .courte .avis2 { gap:20px; }
+  .courte .choix { grid-template-columns:1fr 1fr; gap:12px; }
+  .courte .choix button { font-size:19px; min-height:54px; }
+  .courte .verdict { min-height:140px; }
+  .courte .finc { margin-top:80px; padding:64px 0 72px; }
+  .courte footer { padding-bottom:104px; }
+  /* Bouton qui suit le pouce : seulement quand aucun autre bouton n'est à l'écran, et jamais par-dessus le bandeau des traceurs. */
+  .collant:not([hidden]) { display:block; position:fixed; left:0; right:0; bottom:0; z-index:30; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); background:rgba(253,252,247,.96); border-top:1px solid var(--filet); }
+  .collant .btn { min-height:54px; }
+  body:has(#lio-traceur) .collant { display:none; }
+}
+@media (max-width: 360px) { .courte .btn { padding:0 12px; font-size:17px; text-align:center; } .courte .choix button { font-size:16.5px; padding:0 4px; } }
