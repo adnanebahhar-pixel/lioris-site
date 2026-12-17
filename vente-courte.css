@@ -5,3 +5,7 @@
 .vente .qs a { display:inline; padding:0; }
 @media (max-width: 1180px) { .vente .btn { padding-left:18px; padding-right:18px; } }
 @media (max-width: 380px) { .vente .frise i:nth-of-type(even) { font-size:0; } .vente .hero .btn, .vente .agir .btn, .vente .apres-prix .btn, .vente .fin .btn { font-size:16px; padding-left:8px; padding-right:8px; } }
+@media (max-width: 380px) { .vente .propre .ecrit { font-size:.86em; } .vente .rapport dd { font-size:16px; min-width:0; overflow-wrap:anywhere; hyphens:auto; } }
+@media (max-width: 700px) { .vente .propre .vu { right:12px; bottom:8px; font-size:28px; } .vente .propre .vu svg { width:34px; height:25px; } }
+@media (min-width: 700px) and (max-width: 1180px) { .vente .appr { max-width:calc(100% - 132px); } }
+@media (max-width: 380px) { .vente .total b { font-size:28px; } .vente .total.second b { font-size:19px; } }
