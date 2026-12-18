@@ -21,9 +21,9 @@
   var s=document.createElement('style');
   s.textContent='#lio-traceur{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#17203A;color:#FFFEFB;font:12.5px/1.35 Figtree,system-ui,sans-serif;padding:7px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px}'+
    '#lio-traceur a{color:#FFFEFB;text-decoration:underline}#lio-traceur span.b{display:flex;gap:8px}'+
-   '#lio-traceur button{font:inherit;min-width:96px;padding:7px 14px;border-radius:6px;border:1px solid #FFFEFB;background:transparent;color:#FFFEFB;cursor:pointer}';
-  var d=document.createElement('div');d.id='lio-traceur';d.setAttribute('role','region');d.setAttribute('aria-label','Traceur publicitaire');
-  d.innerHTML='<span>Publicité ciblée : avec votre accord, Meta utilise vos pages vues et votre email d’inscription codé pour mesurer nos publicités et vous en montrer. Pour changer d’avis : « Traceurs », en bas de page. <a href="confidentialite.html">En savoir plus</a></span><span class="b"><button type="button" id="lio-non">Refuser</button><button type="button" id="lio-oui">Accepter</button></span>';
+   '#lio-traceur button{font:inherit;font-weight:600;min-width:120px;padding:8px 16px;border-radius:6px;border:1px solid #FFFEFB;background:#FFFEFB;color:#17203A;cursor:pointer}#lio-traceur button#lio-non{background:transparent;border:0;color:#C9CFE0;min-width:0;padding:8px 4px;font-weight:400;text-decoration:underline}';
+  var d=document.createElement('div');d.id='lio-traceur';d.setAttribute('role','region');d.setAttribute('aria-label','Cookies');
+  d.innerHTML='<span>Nous utilisons des cookies pour améliorer votre expérience. <a href="confidentialite.html">En savoir plus</a></span><span class="b"><button type="button" id="lio-non">Continuer sans accepter</button><button type="button" id="lio-oui">Accepter</button></span>';
   document.head.appendChild(s);document.body.appendChild(d);
   // la barre se pose au-dessus du bouton fixe de certaines pages, et laisse la place de lire le bas de la page
   var f=document.querySelector('.barre'),h=0;if(f&&getComputedStyle(f).position==='fixed'&&getComputedStyle(f).display!=='none')h=f.offsetHeight;
@@ -33,8 +33,8 @@
  function lien(){if(document.getElementById('lio-traceur-lien'))return;
   // a cote du dernier lien du pied de page ; sans pied de page a liens, a la fin de la page
   var ls=document.querySelectorAll('footer a'),n=document.querySelector('footer nav')||(ls.length?ls[ls.length-1].parentNode:document.querySelector('footer')||document.body),sep=n.tagName!=='NAV';
-  var a=document.createElement('a');a.id='lio-traceur-lien';a.href='#';a.textContent='Traceurs';
-  a.addEventListener('click',function(e){e.preventDefault();barre();document.getElementById('lio-non').focus();});if(n===document.body){a.style.cssText='display:block;text-align:center;font-size:13px;padding:14px;color:inherit';}else if(sep)n.appendChild(document.createTextNode(' · '));n.appendChild(a);}
+  var a=document.createElement('a');a.id='lio-traceur-lien';a.href='#';a.textContent='Cookies';
+  a.addEventListener('click',function(e){e.preventDefault();barre();document.getElementById('lio-oui').focus();});if(n===document.body){a.style.cssText='display:block;text-align:center;font-size:13px;padding:14px;color:inherit';}else if(sep)n.appendChild(document.createTextNode(' · '));n.appendChild(a);}
  function demarrer(){var c=lire();lien();if(c==='oui')charger();else if(c!=='non')barre();}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',demarrer);else demarrer();
 }catch(e){}})();
