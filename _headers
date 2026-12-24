@@ -1,0 +1,14 @@
+# Les fichiers texte annoncent leur alphabet, sinon les accents s'affichent mal.
+/*.txt
+  ! Content-Type
+  Content-Type: text/plain; charset=utf-8
+# L'adresse technique de Cloudflare ne doit jamais sortir dans un moteur de recherche.
+https://lioris-site.:compte.workers.dev/*
+  X-Robots-Tag: noindex
+# Cloudflare ne touche pas aux pages : sans cette ligne, il réécrit les adresses email dans le texte.
+/*.html
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate, no-transform

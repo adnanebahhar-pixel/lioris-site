@@ -1,0 +1,11 @@
+{
+  // lioris.fr chez Cloudflare. Chaque envoi dans la branche main remet le site en ligne.
+  // html_handling "none" : les adresses gardent leur .html, comme avant. Ne pas changer, le référencement en dépend.
+  "name": "lioris-site",
+  "main": "cloudflare/index.js",
+  "compatibility_date": "2026-12-24",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "lioris.fr", "custom_domain": true }],
+  "assets": { "directory": "./", "binding": "ASSETS", "html_handling": "none", "not_found_handling": "none" }
+}
