@@ -38,11 +38,14 @@ var h='<header class="t-couv"><p class="etiquette">Gratuit. Sans carte bancaire.
  '<p class="small t-etape">Étape 1 sur 3 : vos coordonnées.</p>'+
  '<form id="f" class="t-form"><label for="pp">Votre prénom</label><input id="pp" type="text" required autocomplete="given-name" maxlength="40" pattern="[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ \'’.\\-]{0,39}" title="Des lettres seulement, 40 au plus">'+
  '<label for="em">Votre email</label><input id="em" type="email" required autocomplete="email">'+
- '<label for="tel">Votre téléphone <span class="facultatif">(facultatif)</span></label><input id="tel" type="tel" autocomplete="tel" maxlength="20" pattern="[0-9+ ().\\-]{6,20}" title="Des chiffres, 6 à 20 caractères" aria-describedby="tel-aide"><p class="small" id="tel-aide" style="margin:8px 0 0">Il sert à vous joindre au sujet du test, par appel ou par messagerie.</p>'+
+ '<label for="tel">Votre téléphone <span class="facultatif">(facultatif)</span></label><input id="tel" type="tel" autocomplete="tel" maxlength="20" pattern="[0-9+ ().\\-]{6,20}" title="Des chiffres, 6 à 20 caractères" aria-describedby="tel-aide"><p class="small" id="tel-aide" style="margin:8px 0 0">Il sert à vous écrire par messagerie au sujet du test, et à vous appeler si vous cochez la case ci-dessous.</p>'+
+ // Case « rappel » (decision d'ad du 2026-12-24) : depuis le 11 aout 2026, appeler un particulier pour vendre demande son accord d'abord. Elle dit qui appelle,
+ // pour quoi, combien de temps (12 mois au plus) et comment changer d'avis. Facultative, jamais cochee d'avance. La reponse part dans familles.accepte_contact.
+ '<label class="check"><input type="checkbox" id="c2"><span>J\'accepte que Lioris me rappelle à ce numéro, au sujet '+(plusieurs?'de ces tests':'de ce test')+' et de ses cours particuliers, pendant 12 mois au plus. Je peux retirer cet accord à tout moment, par email ou au téléphone. <span class="facultatif">(facultatif)</span></span></label>'+
  (MOI?'':'<label for="pe">Prénom de votre enfant</label><input id="pe" type="text" required maxlength="40" pattern="[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ \'’.\\-]{0,39}" title="Des lettres seulement, 40 au plus">')+
  (PREPA?champPrepa():'<label for="cl">'+(MOI?'Votre classe':'Sa classe')+'</label><select id="cl" required><option value="">Choisir</option>'+D.classes.map(function(c){return '<option value="'+c[1]+'">'+L.esc(c[0])+'</option>';}).join('')+'</select>')+
  '<label class="check"><input type="checkbox" id="c1" required><span>'+(MOI?'J\'ai 18 ans ou plus, et j\'accepte que mes réponses soient utilisées pour préparer le rendez-vous. Si vous avez moins de 18 ans, c\'est à votre parent de remplir ce formulaire. ':SUP?'Je suis le parent de l\'élève, ou son représentant légal s\'il est mineur. S\'il est majeur, il est d\'accord pour passer '+(plusieurs?'ces tests':'ce test')+' et pour que j\'en voie les résultats. J\'accepte que ses réponses soient utilisées pour préparer le rendez-vous. ':'Je suis le parent ou le représentant légal de l\'élève, et j\'accepte que ses réponses soient utilisées pour préparer le rendez-vous. ')+'<a href="confidentialite.html" target="_blank" rel="noopener">Lire la politique de confidentialité</a>.</span></label>'+
- '<p class="small" style="margin-top:10px">Nous vous écrivons au sujet '+(plusieurs?'de ces tests':'de ce test')+' par email, et au besoin par téléphone ou messagerie. Si vous ne donnez pas suite : un email et un appel, pas plus. Vous pouvez demander l\'arrêt à tout moment à contact@lioris.fr.</p>'+
+ '<p class="small" style="margin-top:10px">Nous vous écrivons au sujet '+(plusieurs?'de ces tests':'de ce test')+' par email, et au besoin par messagerie. Si vous ne donnez pas suite : un email, et un appel si vous avez coché la case, pas plus. Vous pouvez demander l\'arrêt à tout moment à contact@lioris.fr.</p>'+
  '<p class="t-go"><button class="btn" type="submit">Continuer : choisir le créneau</button></p>'+
  '<p class="t-note" id="envoi" role="alert" hidden></p>'+
  '<p class="small" style="margin-top:12px">Ensuite : le créneau du rendez-vous, puis '+(plusieurs?'les tests':'le test')+'.</p></form>';
@@ -50,19 +53,21 @@ app.innerHTML=h;
 var AGENDA='https://cal.com/lioris/rendez-vous-de-resultats',CRENEAU='à choisir dans l\'agenda',EMAIL='',PARENT='',ETAPE='lioris_etape_'+window.PACK;
 function v(i){var e=document.getElementById(i);return e?e.value:'';}
 if(PREPA){['fp','fv','fm'].forEach(function(i){document.getElementById(i).addEventListener('change',majPrepa);});}
+// Accepter d'etre rappele sans donner de numero ne sert a rien : la case cochee rend le numero obligatoire.
+document.getElementById('c2').addEventListener('change',function(){document.getElementById('tel').required=this.checked;});
 document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
  var CH=PREPA?choixPrepa():null;if(PREPA&&(!CH||CH.refus.length)){majPrepa();return;}
  var cl=document.getElementById('cl'),classe=PREPA?CH.texte:cl.options[cl.selectedIndex].text,eleve=MOI?v('pp'):v('pe'),nivP=PREPA?niveauPrepa(D,CH.avance):v('cl');
  // Une fiche d'inscription par test, pour que chaque test retrouve le prenom et la classe. Le code de niveau depend du test : on le retrouve par le nom de la classe.
  PACKS.forEach(function(k){var G=window.DIAGS[k],mot=classe.split(/[ ,]/)[0],c=PREPA?[classe,niveauPrepa(G,CH.avance)]:(k===window.PACK)?[classe,v('cl')]:(G.classes.filter(function(x){return x[0]===classe;})[0]||G.classes.filter(function(x){return x[0].split(/[ ,]/)[0]===mot;})[0]||[classe,null]);
-  try{localStorage.setItem('lioris_inscription_'+k,JSON.stringify({parent:v('pp'),email:v('em'),tel:v('tel'),eleve:eleve,niveau:c[1],classe:classe,creneau:CRENEAU,contact:true,qui:MOI?'moi':'enfant',date:new Date().toISOString()}));}catch(e){}});
+  try{localStorage.setItem('lioris_inscription_'+k,JSON.stringify({parent:v('pp'),email:v('em'),tel:v('tel'),eleve:eleve,niveau:c[1],classe:classe,creneau:CRENEAU,contact:document.getElementById('c2').checked,qui:MOI?'moi':'enfant',date:new Date().toISOString()}));}catch(e){}});
  try{sessionStorage.setItem('lioris_file',JSON.stringify(SUITE));}catch(e){}
  EMAIL=v('em');PARENT=v('pp');
  // Audit du 2026-12-14, rang 1 : on attend la reponse de la base avant d'afficher l'ecran suivant. Si elle refuse ou ne repond pas, le parent
  // reste sur le formulaire, ses saisies gardees, avec un message vrai. Sans base branchee (essais), on avance comme avant.
  var B=document.querySelector('#f button[type=submit]'),M=document.getElementById('envoi'),libelle=B.textContent;
  B.disabled=true;B.textContent='Envoi en cours';M.hidden=true;
- if(window.CRM)window.CRM.inscription({parent:v('pp'),email:v('em'),tel:v('tel'),eleve:eleve,niveau:nivP,classe:classe,creneau:CRENEAU,contact:true,accord:document.getElementById('c1').checked,packs:PACKS,qui:MOI?'moi':'enfant',origine:'site'});
+ if(window.CRM)window.CRM.inscription({parent:v('pp'),email:v('em'),tel:v('tel'),eleve:eleve,niveau:nivP,classe:classe,creneau:CRENEAU,contact:document.getElementById('c2').checked,accord:document.getElementById('c1').checked,packs:PACKS,qui:MOI?'moi':'enfant',origine:'site'});
  var base=!!(window.CRM&&window.CRM.enLigne&&window.CRM.enLigne()),att=(window.CRM&&window.CRM.attente)||Promise.resolve(null);
  Promise.race([att,new Promise(function(r){setTimeout(function(){r(null);},15000);})]).then(function(j){
   if(base&&!j){B.disabled=false;B.textContent=libelle;M.innerHTML='<b>L\'inscription n\'est pas partie.</b> Vérifiez votre connexion, puis appuyez de nouveau sur le bouton. Si cela continue, écrivez à contact@lioris.fr.';M.hidden=false;return;}
