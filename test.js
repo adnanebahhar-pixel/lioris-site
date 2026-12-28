@@ -117,6 +117,13 @@ function echec(r){
   '<p class="small" style="margin-top:32px">'+(r==='seul'?'':'Si ce test avait déjà été envoyé une première fois, tes premières réponses sont bien arrivées. ')+'Une question ? Écrivez à <a href="mailto:contact@lioris.fr">contact@lioris.fr</a>.</p>';
  var b=document.getElementById('renvoi');if(b)b.onclick=envoyer;window.scrollTo(0,0);
 }
+// Le creneau (2026-12-28) : le test se passe souvent avant la reservation. La page ne sait pas si un creneau est pris : elle le demande, sans rien affirmer.
+var AGENDA='https://cal.com/lioris/rendez-vous-de-resultats';
+function rendezVous(moi){var u=AGENDA+(ins.email?'?name='+encodeURIComponent(ins.parent||'')+'&email='+encodeURIComponent(ins.email):'');
+ return '<h2 class="t-h2">'+(moi?'Ton créneau est déjà choisi ?':'Le créneau est déjà choisi ?')+'</h2>'+
+  '<p class="t-note">'+(moi?'Si oui, la date et l\'heure sont dans l\'email de l\'agenda. Sinon, choisis-le maintenant : c\'est là que tu reçois la carte de tes erreurs.':'Si oui, la date et l\'heure sont dans l\'email de l\'agenda. Sinon, montre cet écran à ton parent : c\'est à ce rendez-vous qu\'il reçoit la carte de tes erreurs.')+'</p>'+
+  '<p class="t-go"><a class="btn" id="creneau" href="'+esc(u)+'" target="_blank" rel="noopener">Choisir le créneau</a></p>'+
+  '<p class="small">En visio, 30 minutes, gratuit.'+(ins.email?'':' Dans l\'agenda, '+(moi?'mets':'ton parent met')+' la même adresse email qu\'à l\'inscription.')+'</p>';}
 function termine(){
  var file=[];try{file=JSON.parse(sessionStorage.getItem('lioris_file')||'[]');}catch(e){}
  file=file.filter(function(k){return window.DIAGS[k];});var suivant=COURT?null:file.shift(),moi=ins.qui==='moi';try{sessionStorage.setItem('lioris_file',JSON.stringify(file));}catch(e){}
@@ -128,7 +135,7 @@ function termine(){
   (suivant?'<p class="t-go" style="margin:0 0 64px"><a class="btn" href="'+lien+'">'+('Passer au test suivant : '+esc(window.DIAGS[suivant].titre))+'</a></p>':'')+
   '<h2 class="t-h2"'+(COURT?' hidden':'')+'>Ce qui se passe maintenant</h2>'+
   '<ol class="t-suite"'+(COURT?' hidden':'')+'><li class="fait"><b>Le test</b><span>fait</span></li><li class="ici"><b>Le rendez-vous</b><span>'+(moi?'un professeur t\'explique tes réponses en visio':'un professeur explique tes réponses à ton parent, en visio')+'</span></li><li><b>Le plan écrit</b><span>ce qu\'il faut reprendre, dans l\'ordre</span></li></ol>'+
-  (suivant||COURT?'':'<p class="t-note">'+(moi?'Tu reçois un email avec la date et l\'heure du rendez-vous.':'Ton parent reçoit un email avec la date et l\'heure du rendez-vous.')+'</p>')+
+  (suivant||COURT?'':rendezVous(moi))+
   '';
  window.scrollTo(0,0);
 }
